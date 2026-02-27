@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8.0
+    volumes:
+      - ./mysql_db:/var/lib/mysql
+    environment:
+      MYSQL_DATABASE: jobflow_db
+      MYSQL_ROOT_PASSWORD: jobflow_root_pw
+      MYSQL_USER: jobflow_admin
+      MYSQL_PASSWORD: jobflow_admin_pw
+    ports:
+      - "3306:3306"
+
+  web:
+    build: . # 這行會叫 Docker 去讀剛才寫的 Dockerfile
+    command: python manage.py runserver 0.0.0.0:8000
+    # command: tail -f /dev/null # 這行會讓容器保持運行，方便我們進入容器內部執行命令
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_NAME=jobflow_db
+      - DB_USER=jobflow_admin
+      - DB_PASSWORD=jobflow_admin_pw
+      - DB_HOST=db
+    depends_on:
+      - db

@@ -1,0 +1,15 @@
+# Python 暫存
+__pycache__/
+*.pyc
+
+# Django 敏感檔案
+db.sqlite3
+.env
+
+# Docker 資料庫資料 (絕對不要上傳！)
+mysql_db/
+
+# 其他
+.DS_Store
+venv/
+node_modules/

@@ -1,0 +1,14 @@
+# 忽略資料庫資料夾
+mysql_db/
+
+# 忽略 Python 暫存
+__pycache__/
+*.pyc
+
+# 忽略 MySQL 暫存檔
+*.sock
+*.pid
+
+# 忽略虛擬環境
+venv/
+.env

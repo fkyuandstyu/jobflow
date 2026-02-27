@@ -1,0 +1,29 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}工作台 - JobFlow{% endblock %}
+
+{% block content %}
+    <body>
+        <h1>歡迎回來, {{ user.username }}!</h1>
+        
+        <h2>我的工作區</h2>
+        {% for ws in workspaces %}
+            <div class="card">
+                <h3>{{ ws.name }}</h3>
+                <p>建立於: {{ ws.created_at|date:"Y-m-d" }}</p>
+            </div>
+        {% empty %}
+            <p>目前沒有工作區。</p>
+        {% endfor %}
+
+        <h2>我的任務清單</h2>
+        <ul>
+        {% for task in tasks %}
+            <li class="{% if task.is_completed %}status-done{% endif %}">
+                {{ task.title }} (來自專案: {{ task.project.title }})
+            </li>
+        {% endfor %}
+        </ul>
+    </body>
+    </html>
+{% endblock %}
